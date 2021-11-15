@@ -1,5 +1,7 @@
 package com.amani.jnisdk;
 
+import com.amani.jnisdk.struct.User;
+
 public class SystemJni {
 
     public native byte setByte(byte number);
@@ -20,5 +22,10 @@ public class SystemJni {
 
     public native String[] getArray(String[] arrays);
 
+    public native int[] getIntArray(int[] arrays);
+
+    public native void setUser(User user);
+
+    public native User getUser();
 
 }
