@@ -81,7 +81,7 @@ jintArray getIntArray(JNIEnv *env, jobject thiz, jintArray arrays) {
         jint *pInt = env->GetIntArrayElements(arrays, JNI_FALSE);
         arr[i] = pInt + 1;
     }
-    env->SetIntArrayRegion(jrray, 0, len, (jint *) arr);
+    env->SetIntArrayRegion(jIntArray, 0, len, (jint *) arr);
     return jIntArray;
 }
 
