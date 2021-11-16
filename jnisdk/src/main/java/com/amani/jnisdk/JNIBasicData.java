@@ -18,14 +18,5 @@ public class JNIBasicData {
 
     public native boolean setBoolean(boolean flag);
 
-    public native String setString(String mssage);
-
-    public native String[] getArray(String[] arrays);
-
-    public native int[] getIntArray(int[] arrays);
-
-    public native void setUser(User user);
-
-    public native User getUser();
 
 }
