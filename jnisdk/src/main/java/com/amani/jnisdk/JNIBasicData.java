@@ -2,7 +2,7 @@ package com.amani.jnisdk;
 
 import com.amani.jnisdk.struct.User;
 
-public class SystemJni {
+public class JNIBasicData {
 
     public native byte setByte(byte number);
 

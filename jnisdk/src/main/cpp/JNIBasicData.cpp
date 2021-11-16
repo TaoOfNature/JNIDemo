@@ -1,7 +1,7 @@
 //
 // Created by djy on 2021/11/15.
 //
-#include "include/System_JNI.h"
+#include "include/JNIBasicData.h"
 #include <string>
 #include <android/log.h>
 

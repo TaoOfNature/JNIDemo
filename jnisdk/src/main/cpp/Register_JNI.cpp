@@ -1,7 +1,7 @@
 
 #include <jni.h>
 #include <android/log.h>
-#include "include/System_JNI.h"
+#include "include/JNIBasicData.h"
 
 #define TAG "Register"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO,TAG,__VA_ARGS__)
@@ -33,7 +33,7 @@ JNIEXPORT jint JNI_OnLoad(JavaVM *vm, void *reserved) {
     vm->GetEnv(reinterpret_cast<void **>(&env), JNI_VERSION_1_6);
 
     if (env != nullptr) {
-        registerNative(env, "com.amani.jnisdk.SystemJni", methods,
+        registerNative(env, "com.amani.jnisdk.JNIBasicData", methods,
                        sizeof(methods) / sizeof(JNINativeMethod));
     } else {
         LOGE("%s", "env = nullptr");
