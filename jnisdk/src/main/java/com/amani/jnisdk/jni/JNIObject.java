@@ -1,4 +1,4 @@
-package com.amani.jnisdk;
+package com.amani.jnisdk.jni;
 
 import android.content.Context;
 

@@ -1,6 +1,4 @@
-package com.amani.jnisdk;
-
-import com.amani.jnisdk.struct.User;
+package com.amani.jnisdk.jni;
 
 public class JNIBasicData {
 

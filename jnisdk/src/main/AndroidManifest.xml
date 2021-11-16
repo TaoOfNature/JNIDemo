@@ -2,4 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.amani.jnisdk">
 
+    <application>
+        <service
+            android:name=".JNIService"
+            android:enabled="true"
+            android:exported="true"
+            android:process="@string/process"></service>
+    </application>
+
 </manifest>
