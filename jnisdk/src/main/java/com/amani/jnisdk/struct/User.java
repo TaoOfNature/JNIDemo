@@ -1,8 +1,10 @@
 package com.amani.jnisdk.struct;
 
+import android.os.Parcel;
+import android.os.Parcelable;
 import android.util.Log;
 
-public class User {
+public class User implements Parcelable {
     private static final String TAG = "User";
     private String name;
     private int age;
@@ -17,6 +19,25 @@ public class User {
         this.address = address;
         this.count = count;
     }
+
+    protected User(Parcel in) {
+        name = in.readString();
+        age = in.readInt();
+        address = in.readString();
+        count = in.readInt();
+    }
+
+    public static final Creator<User> CREATOR = new Creator<User>() {
+        @Override
+        public User createFromParcel(Parcel in) {
+            return new User(in);
+        }
+
+        @Override
+        public User[] newArray(int size) {
+            return new User[size];
+        }
+    };
 
     public String getName() {
         return name;
@@ -58,5 +79,18 @@ public class User {
                 ", address='" + address + '\'' +
                 ", count=" + count +
                 '}';
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeString(name);
+        dest.writeInt(age);
+        dest.writeString(address);
+        dest.writeInt(count);
     }
 }

@@ -14,7 +14,7 @@ public class JNIService extends Service {
 
     @Override
     public IBinder onBind(Intent intent) {
-        return new JNIServiceBinder();
+        return new JNIServiceBinder(this);
     }
 
     @Override
