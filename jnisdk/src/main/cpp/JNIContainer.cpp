@@ -128,7 +128,13 @@ jintArray getIntArray(JNIEnv *env, jobject thiz) {
 jobject getHashMap(JNIEnv *env, jobject thiz) {
     jclass hashMapClass = env->FindClass("java/util/HashMap");
     jmethodID constructionID = env->GetMethodID(hashMapClass, "<init>", "()V");
-    jobject hashMap = env->NewObject(hashMapClass,constructionID);
+    jobject hashMap = env->NewObject(hashMapClass, constructionID);
+
+    jmethodID putMethodID = env->GetMethodID(hashMapClass, "put",
+                                             "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;");
+
+    env->CallObjectMethod(hashMap, putMethodID, env->NewStringUTF("amani"),
+                          env->NewStringUTF("beyond"));
 
     return hashMap;
 }
@@ -136,15 +142,21 @@ jobject getHashMap(JNIEnv *env, jobject thiz) {
 jobject getHashSet(JNIEnv *env, jobject thiz) {
     jclass hashSetClass = env->FindClass("java/util/HashSet");
     jmethodID constructionID = env->GetMethodID(hashSetClass, "<init>", "()V");
-    jobject hashSet = env->NewObject(hashSetClass,constructionID);
-
+    jobject hashSet = env->NewObject(hashSetClass, constructionID);
+    jmethodID addMethodID = env->GetMethodID(hashSetClass, "add", "(Ljava/lang/Object;)Z");
+    env->CallBooleanMethod(hashSet, addMethodID, env->NewStringUTF("amani"));
+    env->CallBooleanMethod(hashSet, addMethodID, env->NewStringUTF("beyond"));
+    env->CallBooleanMethod(hashSet, addMethodID, env->NewStringUTF("djy"));
     return hashSet;
 }
 
 jobject getArrayList(JNIEnv *env, jobject thiz) {
     jclass arrayListClass = env->FindClass("java/util/ArrayList");
     jmethodID constructionID = env->GetMethodID(arrayListClass, "<init>", "()V");
-    jobject arrayList = env->NewObject(arrayListClass,constructionID);
-
+    jobject arrayList = env->NewObject(arrayListClass, constructionID);
+    jmethodID addMethodID = env->GetMethodID(arrayListClass, "add", "(Ljava/lang/Object;)Z");
+    env->CallBooleanMethod(arrayList, addMethodID, env->NewStringUTF("amani"));
+    env->CallBooleanMethod(arrayList, addMethodID, env->NewStringUTF("beyond"));
+    env->CallBooleanMethod(arrayList, addMethodID, env->NewStringUTF("djy"));
     return arrayList;
 }
