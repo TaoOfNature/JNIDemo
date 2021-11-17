@@ -28,9 +28,9 @@ JNINativeMethod methodsContainer[] = {
         {"setArrayList",   "(Ljava/util/List;)V",    (void *) setArrayList},
         {"getStringArray", "()[Ljava/lang/String;",  (void *) getStringArray},
         {"getIntArray",    "()[I",                   (void *) getIntArray},
-        {"getHshMap",      "()Ljava/util/Map;",      (void *) getHshMap},
-        {"getHashSet",     "()Ljava/util/Set;",      (void *) getHashSet},
-        {"getArrayList",   "()Ljava/util/List;",     (void *) getArrayList},
+        {"getHashMap",     "()Ljava/util/HashMap;",      (void *) getHashMap},
+        {"getHashSet",     "()Ljava/util/HashSet;",      (void *) getHashSet},
+        {"getArrayList",   "()Ljava/util/ArrayList;",     (void *) getArrayList},
 };
 
 JNINativeMethod methodsObject[] = {

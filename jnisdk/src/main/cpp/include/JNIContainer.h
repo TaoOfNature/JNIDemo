@@ -14,7 +14,7 @@ jobjectArray getStringArray(JNIEnv *env, jobject thiz);
 
 jintArray getIntArray(JNIEnv *env, jobject thiz);
 
-jobject getHshMap(JNIEnv *env, jobject thiz);
+jobject getHashMap(JNIEnv *env, jobject thiz);
 
 jobject getHashSet(JNIEnv *env, jobject thiz);
 

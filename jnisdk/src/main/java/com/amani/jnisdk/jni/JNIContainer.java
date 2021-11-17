@@ -24,9 +24,9 @@ public class JNIContainer {
 
     public native int[] getIntArray();
 
-    public native HashMap<String, User> getHshMap();
+    public native HashMap<String, String> getHashMap();
 
     public native HashSet<String> getHashSet();
 
-    public native ArrayList<User> getArrayList();
+    public native ArrayList<String> getArrayList();
 }
