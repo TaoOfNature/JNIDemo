@@ -14,7 +14,7 @@ public class JNIService extends Service {
 
     @Override
     public IBinder onBind(Intent intent) {
-        return new JNIServiceBinder(this);
+        return new JNIServiceBinder(this).asBinder();
     }
 
     @Override
@@ -22,7 +22,7 @@ public class JNIService extends Service {
         super.onCreate();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-            NotificationChannel channel = new NotificationChannel(JNIService.class.getPackage().getName(), JNIService.class.getSimpleName(), NotificationManager.IMPORTANCE_HIGH);
+            NotificationChannel channel = new NotificationChannel(JNIService.class.getPackage().getName(), JNIService.class.getSimpleName(), NotificationManager.IMPORTANCE_LOW);
             notificationManager.createNotificationChannel(channel);
             Notification.Builder builder = new Notification.Builder(this, channel.getId());
             builder.setContentText("beyond");

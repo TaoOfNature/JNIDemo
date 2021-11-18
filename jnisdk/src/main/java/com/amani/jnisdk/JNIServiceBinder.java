@@ -16,10 +16,9 @@ import java.util.Map;
 
 public class JNIServiceBinder extends IJNIAidlInterface.Stub {
     private static final String TAG = "JNIServiceBinder";
-    private static final String LIB_NAME = "jnisdk";
 
     static {
-        System.loadLibrary(LIB_NAME);
+        System.loadLibrary("jnisdk");
     }
 
     private Context mContext;
@@ -28,6 +27,7 @@ public class JNIServiceBinder extends IJNIAidlInterface.Stub {
     private JNIObject mObject;
 
     public JNIServiceBinder(Context context) {
+        Log.i(TAG, "JNIServiceBinder");
         mContext = context;
         mBasicData = new JNIBasicData();
         mContainer = new JNIContainer();
@@ -36,12 +36,19 @@ public class JNIServiceBinder extends IJNIAidlInterface.Stub {
 
     @Override
     public void basicTypes(byte abyte, int anInt, long aLong, boolean aBoolean, float aFloat, double aDouble) throws RemoteException {
-        mBasicData.setByte(abyte);
-        mBasicData.setInt(anInt);
-        mBasicData.setLong(aLong);
-        mBasicData.setBoolean(aBoolean);
-        mBasicData.setFloat(aFloat);
-        mBasicData.setDouble(aDouble);
+        Log.i(TAG, "basicTypes");
+        byte b = mBasicData.setByte(abyte);
+        int i = mBasicData.setInt(anInt);
+        long l = mBasicData.setLong(aLong);
+        boolean b1 = mBasicData.setBoolean(aBoolean);
+        float v = mBasicData.setFloat(aFloat);
+        double v1 = mBasicData.setDouble(aDouble);
+        Log.e(TAG, "basicTypes: " + b);
+        Log.e(TAG, "basicTypes: " + i);
+        Log.e(TAG, "basicTypes: " + l);
+        Log.e(TAG, "basicTypes: " + b1);
+        Log.e(TAG, "basicTypes: " + v);
+        Log.e(TAG, "basicTypes: " + v1);
     }
 
     @Override
@@ -112,7 +119,7 @@ public class JNIServiceBinder extends IJNIAidlInterface.Stub {
     public void registerListener(IAidlListener listener) throws RemoteException {
         mObject.registerListener(new IJNIObjectListener() {
             @Override
-            public void onInitDone(){
+            public void onInitDone() {
                 try {
                     listener.onInitDone();
                 } catch (RemoteException e) {

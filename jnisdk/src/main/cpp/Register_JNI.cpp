@@ -55,13 +55,13 @@ jint JNI_OnLoad(JavaVM *vm, void *reserved) {
     vm->GetEnv(reinterpret_cast<void **>(&env), JNI_VERSION_1_6);
 
     if (env != nullptr) {
-        registerNative(env, "com.amani.jnisdk.jni.JNIBasicData", methodsBasicData,
+        registerNative(env, "com/amani/jnisdk/jni/JNIBasicData", methodsBasicData,
                        sizeof(methodsBasicData) / sizeof(JNINativeMethod));
 
-        registerNative(env, "com.amani.jnisdk.jni.JNIContainer", methodsContainer,
+        registerNative(env, "com/amani/jnisdk/jni/JNIContainer", methodsContainer,
                        sizeof(methodsContainer) / sizeof(JNINativeMethod));
 
-        registerNative(env, "com.amani.jnisdk.jni.JNIObject", methodsObject,
+        registerNative(env, "com/amani/jnisdk/jni/JNIObject", methodsObject,
                        sizeof(methodsObject) / sizeof(JNINativeMethod));
     } else {
         LOGE("%s", "env = nullptr");
