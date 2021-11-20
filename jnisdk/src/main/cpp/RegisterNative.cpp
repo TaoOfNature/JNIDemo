@@ -1,14 +1,7 @@
 
-
-#include "include/RegisterNative.h"
-
 #define LOG_TAG "Register"
 
-int RegisterNative::registerNativeMethods(JNIEnv *env, const char *name, JNINativeMethod *method,
-                                          int size) {
-    jclass clazz = env->FindClass(name);
-    return env->RegisterNatives(clazz, method, size);
-}
+#include "include/RegisterNative.h"
 
 extern int registerBasicData(JNIEnv *env);
 
@@ -27,21 +20,27 @@ jint JNI_OnLoad(JavaVM *vm, void *reserved) {
     assert(env != NULL);
 
     if (registerBasicData(env) < 0) {
-        LOGE("ERROR: ImageWriter native registration failed");
+        LOGE("ERROR: BasicData native registration failed");
         goto bail;
     }
 
     if (registerObject(env) < 0) {
-        LOGE("ERROR: ImageReader native registration failed");
+        LOGE("ERROR: Object native registration failed");
         goto bail;
     }
 
     if (registerContainer(env) < 0) {
-        LOGE("ERROR: JetPlayer native registration failed");
+        LOGE("ERROR: Container native registration failed");
         goto bail;
     }
     result = JNI_VERSION_1_6;
 
     bail:
     return result;
+}
+
+int RegisterNative::registerNativeMethods(JNIEnv *env, const char *name, JNINativeMethod *method,
+                                          int size) {
+    jclass clazz = env->FindClass(name);
+    return env->RegisterNatives(clazz, method, size);
 }
