@@ -4,7 +4,7 @@
 #include <android/log.h>
 
 #define TAG "jniContainer"
-#define LOGI(...) __android_log_print(ANDROID_LOG_INFO,TAG,__VA_ARGS__)
+#define LOGE(...) __android_log_print(ANDROID_LOG_ERROR,TAG,__VA_ARGS__)
 
 void setStringArray(JNIEnv *env, jobject thiz, jobjectArray arrays) {
     jsize len = env->GetArrayLength(arrays);
@@ -15,7 +15,7 @@ void setStringArray(JNIEnv *env, jobject thiz, jobjectArray arrays) {
         char *chars = (char *) env->GetStringUTFChars(str, JNI_FALSE);
         std::string str1 = std::string(chars) + std::string(":jni");
         pstr[i] = (char *) str1.c_str();
-        LOGI("%s", pstr[i]);
+        LOGE("%s", pstr[i]);
         env->DeleteLocalRef(str);
     }
 
@@ -25,7 +25,7 @@ void setIntArray(JNIEnv *env, jobject thiz, jintArray arrays) {
     jsize len = env->GetArrayLength(arrays);
     int *arr = env->GetIntArrayElements(arrays, JNI_FALSE);
     for (int i = 0; i < len; ++i) {
-        LOGI("%d", arr[i]);
+        LOGE("%d", arr[i]);
     }
 }
 
@@ -66,7 +66,7 @@ void setHashMap(JNIEnv *env, jobject thiz, jobject map) {
         const char *address = env->GetStringUTFChars(jaddress, JNI_FALSE);
         const char *name = env->GetStringUTFChars(jname, JNI_FALSE);
 
-        LOGI("%s,%s,%s", key, name, address);
+        LOGE("%s,%s,%s", key, name, address);
     }
 }
 
@@ -85,7 +85,7 @@ void setHashSet(JNIEnv *env, jobject thiz, jobject set) {
 
         const char *next = env->GetStringUTFChars(jnext, JNI_FALSE);
 
-        LOGI("%s", next);
+        LOGE("%s", next);
     }
 }
 
@@ -97,7 +97,7 @@ void setArrayList(JNIEnv *env, jobject thiz, jobject list) {
     for (int i = 0; i < size; ++i) {
         jstring jvalue = (jstring) env->CallObjectMethod(list, getMethodID, i);
         const char *value = env->GetStringUTFChars(jvalue, JNI_FALSE);
-        LOGI("%s", value);
+        LOGE("%s", value);
     }
 }
 

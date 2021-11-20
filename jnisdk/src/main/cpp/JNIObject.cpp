@@ -4,7 +4,50 @@
 #include <android/log.h>
 
 #define TAG "object"
-#define LOGI(...) __android_log_print(ANDROID_LOG_INFO,TAG,__VA_ARGS__)
+#define LOGE(...) __android_log_print(ANDROID_LOG_ERROR,TAG,__VA_ARGS__)
+
+class JniObject {
+public:
+    JniObject(JNIEnv *env);
+
+    ~JniObject();
+
+    JNIEnv *getJNIEnv();
+
+    jobject getListener();
+
+    void registerListener(JNIEnv *env, jobject listener);
+
+private:
+    JavaVM *javaVM;
+
+    jobject mListener;
+};
+
+JniObject *mJniObject = nullptr;
+
+JniObject::JniObject(JNIEnv *env) {
+    env->GetJavaVM(&javaVM);
+}
+
+JniObject::~JniObject() {
+    getJNIEnv()->DeleteGlobalRef(mListener);
+}
+
+JNIEnv *JniObject::getJNIEnv() {
+    JNIEnv *env;
+    if (javaVM->GetEnv((void **) &env, JNI_VERSION_1_6) != JNI_OK)
+        return nullptr;
+    return env;
+}
+
+jobject JniObject::getListener() {
+    return mListener;
+}
+
+void JniObject::registerListener(JNIEnv *env, jobject listener) {
+    mListener = env->NewGlobalRef(listener);
+}
 
 jstring setString(JNIEnv *env, jobject thiz, jstring message) {
     const char *string = env->GetStringUTFChars(message, JNI_FALSE);
@@ -25,7 +68,7 @@ void setUser(JNIEnv *env, jobject thiz, jobject user) {
     const char *cname = env->GetStringUTFChars(name, JNI_FALSE);
     const char *caddress = env->GetStringUTFChars(address, JNI_FALSE);
     int a = (int) age;
-    LOGI("%s,%s,%d", cname, caddress, a);
+    LOGE("%s,%s,%d", cname, caddress, a);
 }
 
 jobject getUser(JNIEnv *env, jobject thiz) {
@@ -41,22 +84,47 @@ jobject getUser(JNIEnv *env, jobject thiz) {
 }
 
 void registerListener(JNIEnv *env, jobject thiz, jobject listener) {
-    LOGI("%s", "registerListener");
+    LOGE("%s", "registerListener");
+    if (mJniObject == nullptr) {
+        mJniObject = new JniObject(env);
+        mJniObject->registerListener(env, listener);
+    }
 }
 
 void unregisterListener(JNIEnv *env, jobject thiz) {
-    LOGI("%s", "unregisterListener");
+    LOGE("%s", "unregisterListener");
+    if (mJniObject != nullptr) {
+        delete mJniObject;
+    }
 }
 
 void init(JNIEnv *env, jobject thiz, jobject context) {
-    LOGI("%s", "init");
+    LOGE("%s", "init");
+    JNIEnv *jniEnv = mJniObject->getJNIEnv();
+    jobject listener = mJniObject->getListener();
+    jclass listenerClass = jniEnv->GetObjectClass(listener);
+
+    jmethodID pId = jniEnv->GetMethodID(listenerClass, "onInitDone", "()V");
+    jniEnv->CallVoidMethod(listener, pId);
 }
 
 void start(JNIEnv *env, jobject thiz) {
-    LOGI("%s", "start");
+    LOGE("%s", "start");
+    JNIEnv *jniEnv = mJniObject->getJNIEnv();
+    jobject listener = mJniObject->getListener();
+    jclass listenerClass = jniEnv->GetObjectClass(listener);
+
+    jmethodID pId = jniEnv->GetMethodID(listenerClass, "onStartDone", "()V");
+    jniEnv->CallVoidMethod(listener, pId);
 }
 
 void stop(JNIEnv *env, jobject thiz) {
-    LOGI("%s", "stop");
+    LOGE("%s", "stop");
+    JNIEnv *jniEnv = mJniObject->getJNIEnv();
+    jobject listener = mJniObject->getListener();
+    jclass listenerClass = jniEnv->GetObjectClass(listener);
+
+    jmethodID pId = jniEnv->GetMethodID(listenerClass, "onStopDone", "()V");
+    jniEnv->CallVoidMethod(listener, pId);
 }
 

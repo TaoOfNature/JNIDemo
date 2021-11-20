@@ -98,7 +98,6 @@ public class MainActivity extends AppCompatActivity {
 //                String str = mBinder.setString("djy");
 //                Log.e(TAG, str);
 
-                mBinder.init();
                 mBinder.registerListener(new IAidlListener.Stub() {
                     @Override
                     public void onInitDone() throws RemoteException {
@@ -115,6 +114,7 @@ public class MainActivity extends AppCompatActivity {
                         Log.e(TAG, "onStopDone" );
                     }
                 });
+                mBinder.init();
                 mBinder.start();
                 mBinder.stop();
                 mBinder.unregisterListener();
