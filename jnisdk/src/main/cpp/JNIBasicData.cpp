@@ -1,7 +1,7 @@
 //
 // Created by djy on 2021/11/15.
 //
-#include "include/JNIBasicData.h"
+#include "include/RegisterNative.h"
 
 jbyte setByte(JNIEnv *env, jobject thiz, jbyte nunmer) {
     char b = nunmer + 1;
@@ -37,4 +37,23 @@ jboolean setBoolean(JNIEnv *env, jobject thiz, jboolean number) {
     bool flag = !number;
     return flag;
 }
+
+
+JNINativeMethod methodsBasicData[] = {
+        {"setByte",    "(B)B", (void *) setByte},
+        {"setShort",   "(S)S", (void *) setShort},
+        {"setInt",     "(I)I", (void *) setInt},
+        {"setLong",    "(J)J", (void *) setLong},
+        {"setFloat",   "(F)F", (void *) setFloat},
+        {"setDouble",  "(D)D", (void *) setDouble},
+        {"setBoolean", "(Z)Z", (void *) setBoolean},
+
+};
+
+int registerBasicData(JNIEnv *env) {
+    return RegisterNative::registerNativeMethods(env, "com/amani/jnisdk/jni/JNIBasicData",
+                                                 methodsBasicData, NELEM(methodsBasicData));
+}
+
+
 

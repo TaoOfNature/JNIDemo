@@ -22,7 +22,7 @@ add_library( # Sets the name of the library.
              SHARED
 
              # Provides a relative path to your source file(s).
-        Register_JNI.cpp
+        RegisterNative.cpp
         JNIBasicData.cpp
         JNIContainer.cpp
         JNIObject.cpp)

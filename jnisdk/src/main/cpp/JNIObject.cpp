@@ -1,10 +1,5 @@
-
-#include "include/JNIObject.h"
-#include <string>
-#include <android/log.h>
-
-#define TAG "object"
-#define LOGE(...) __android_log_print(ANDROID_LOG_ERROR,TAG,__VA_ARGS__)
+#define LOG_TAG "object"
+#include "include/RegisterNative.h"
 
 class JniObject {
 public:
@@ -126,5 +121,22 @@ void stop(JNIEnv *env, jobject thiz) {
 
     jmethodID pId = jniEnv->GetMethodID(listenerClass, "onStopDone", "()V");
     jniEnv->CallVoidMethod(listener, pId);
+}
+
+
+static JNINativeMethod methodsObject[] = {
+        {"setString",          "(Ljava/lang/String;)Ljava/lang/String;",            (void *) setString},
+        {"setUser",            "(Lcom/amani/jnisdk/struct/User;)V",                 (void *) setUser},
+        {"getUser",            "()Lcom/amani/jnisdk/struct/User;",                  (void *) getUser},
+        {"registerListener",   "(Lcom/amani/jnisdk/listener/IJNIObjectListener;)V", (void *) registerListener},
+        {"unregisterListener", "()V",                                               (void *) unregisterListener},
+        {"init",               "(Landroid/content/Context;)V",                      (void *) init},
+        {"start",              "()V",                                               (void *) start},
+        {"stop",               "()V",                                               (void *) stop},
+};
+
+int registerObject(JNIEnv *env) {
+    return RegisterNative::registerNativeMethods(env, "com/amani/jnisdk/jni/JNIObject",
+                                                 methodsObject, NELEM(methodsObject));
 }
 

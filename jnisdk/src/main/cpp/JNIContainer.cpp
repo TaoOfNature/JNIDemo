@@ -1,10 +1,5 @@
-
-#include "include/JNIContainer.h"
-#include <string>
-#include <android/log.h>
-
-#define TAG "jniContainer"
-#define LOGE(...) __android_log_print(ANDROID_LOG_ERROR,TAG,__VA_ARGS__)
+#define LOG_TAG "jniContainer"
+#include "include/RegisterNative.h"
 
 void setStringArray(JNIEnv *env, jobject thiz, jobjectArray arrays) {
     jsize len = env->GetArrayLength(arrays);
@@ -160,4 +155,23 @@ jobject getArrayList(JNIEnv *env, jobject thiz) {
     env->CallBooleanMethod(arrayList, addMethodID, env->NewStringUTF("beyond"));
     env->CallBooleanMethod(arrayList, addMethodID, env->NewStringUTF("djy"));
     return arrayList;
+}
+
+JNINativeMethod methodsContainer[] = {
+        {"setStringArray", "([Ljava/lang/String;)V",  (void *) setStringArray},
+        {"setIntArray",    "([I)V",                   (void *) setIntArray},
+        {"setHashMap",     "(Ljava/util/Map;)V",      (void *) setHashMap},
+        {"setHashSet",     "(Ljava/util/Set;)V",      (void *) setHashSet},
+        {"setArrayList",   "(Ljava/util/List;)V",     (void *) setArrayList},
+        {"getStringArray", "()[Ljava/lang/String;",   (void *) getStringArray},
+        {"getIntArray",    "()[I",                    (void *) getIntArray},
+        {"getHashMap",     "()Ljava/util/HashMap;",   (void *) getHashMap},
+        {"getHashSet",     "()Ljava/util/HashSet;",   (void *) getHashSet},
+        {"getArrayList",   "()Ljava/util/ArrayList;", (void *) getArrayList},
+};
+
+
+int registerContainer(JNIEnv *env) {
+    return RegisterNative::registerNativeMethods(env, "com/amani/jnisdk/jni/JNIContainer",
+                                                 methodsContainer, NELEM(methodsContainer));
 }
