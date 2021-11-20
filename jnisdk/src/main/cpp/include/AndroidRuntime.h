@@ -10,13 +10,15 @@
 #define NELEM(x) ((int) (sizeof(x) / sizeof((x)[0])))
 #endif
 
-class RegisterNative {
+class AndroidRuntime {
 public:
     static int
     registerNativeMethods(JNIEnv *env, const char *name, JNINativeMethod *method, int size);
 
     /** return a pointer to the JNIEnv pointer for this thread */
     static JNIEnv *getJNIEnv();
+
+    static void setJavaVM(JavaVM *javaVM);
 
 private:
     /* JNI JavaVM pointer */

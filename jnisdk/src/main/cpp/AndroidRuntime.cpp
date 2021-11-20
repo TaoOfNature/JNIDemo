@@ -1,7 +1,7 @@
 
 #define LOG_TAG "Register"
 
-#include "include/RegisterNative.h"
+#include "include/AndroidRuntime.h"
 
 extern int registerBasicData(JNIEnv *env);
 
@@ -11,6 +11,7 @@ extern int registerContainer(JNIEnv *env);
 
 jint JNI_OnLoad(JavaVM *vm, void *reserved) {
     LOGE("%s", "JNI_OnLoad");
+    AndroidRuntime::setJavaVM(vm);
     JNIEnv *env = nullptr;
     jint result = JNI_ERR;
     if (vm->GetEnv(reinterpret_cast<void **>(&env), JNI_VERSION_1_6) != JNI_OK) {
@@ -39,8 +40,22 @@ jint JNI_OnLoad(JavaVM *vm, void *reserved) {
     return result;
 }
 
-int RegisterNative::registerNativeMethods(JNIEnv *env, const char *name, JNINativeMethod *method,
+int AndroidRuntime::registerNativeMethods(JNIEnv *env, const char *name, JNINativeMethod *method,
                                           int size) {
     jclass clazz = env->FindClass(name);
     return env->RegisterNatives(clazz, method, size);
+}
+
+JavaVM* AndroidRuntime::mJavaVM = nullptr;
+void AndroidRuntime::setJavaVM(JavaVM *javaVM) {
+    mJavaVM = javaVM;
+}
+
+JNIEnv *AndroidRuntime::getJNIEnv() {
+    JNIEnv *env;
+    assert(mJavaVM != nullptr);
+
+    if (mJavaVM->GetEnv((void **) &env, JNI_VERSION_1_6) != JNI_OK)
+        return nullptr;
+    return env;
 }

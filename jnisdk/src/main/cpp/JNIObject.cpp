@@ -1,48 +1,6 @@
-#define LOG_TAG "object"
-#include "include/RegisterNative.h"
+#define LOG_TAG "JNIObject"
 
-class JniObject {
-public:
-    JniObject(JNIEnv *env);
-
-    ~JniObject();
-
-    JNIEnv *getJNIEnv();
-
-    jobject getListener();
-
-    void registerListener(JNIEnv *env, jobject listener);
-
-private:
-    JavaVM *javaVM;
-
-    jobject mListener;
-};
-
-JniObject *mJniObject = nullptr;
-
-JniObject::JniObject(JNIEnv *env) {
-    env->GetJavaVM(&javaVM);
-}
-
-JniObject::~JniObject() {
-    getJNIEnv()->DeleteGlobalRef(mListener);
-}
-
-JNIEnv *JniObject::getJNIEnv() {
-    JNIEnv *env;
-    if (javaVM->GetEnv((void **) &env, JNI_VERSION_1_6) != JNI_OK)
-        return nullptr;
-    return env;
-}
-
-jobject JniObject::getListener() {
-    return mListener;
-}
-
-void JniObject::registerListener(JNIEnv *env, jobject listener) {
-    mListener = env->NewGlobalRef(listener);
-}
+#include "include/AndroidRuntime.h"
 
 jstring setString(JNIEnv *env, jobject thiz, jstring message) {
     const char *string = env->GetStringUTFChars(message, JNI_FALSE);
@@ -78,49 +36,53 @@ jobject getUser(JNIEnv *env, jobject thiz) {
     return user;
 }
 
+jobject mListener = nullptr;
+
 void registerListener(JNIEnv *env, jobject thiz, jobject listener) {
     LOGE("%s", "registerListener");
-    if (mJniObject == nullptr) {
-        mJniObject = new JniObject(env);
-        mJniObject->registerListener(env, listener);
+    if (mListener) {
+        mListener = env->NewGlobalRef(listener);
     }
 }
 
 void unregisterListener(JNIEnv *env, jobject thiz) {
     LOGE("%s", "unregisterListener");
-    if (mJniObject != nullptr) {
-        delete mJniObject;
+    if (mListener != nullptr) {
+        AndroidRuntime::getJNIEnv()->DeleteGlobalRef(mListener);
     }
 }
 
 void init(JNIEnv *env, jobject thiz, jobject context) {
     LOGE("%s", "init");
-    JNIEnv *jniEnv = mJniObject->getJNIEnv();
-    jobject listener = mJniObject->getListener();
-    jclass listenerClass = jniEnv->GetObjectClass(listener);
+    if (mListener != nullptr) {
+        JNIEnv *jniEnv = AndroidRuntime::getJNIEnv();
+        jclass listenerClass = jniEnv->GetObjectClass(mListener);
 
-    jmethodID pId = jniEnv->GetMethodID(listenerClass, "onInitDone", "()V");
-    jniEnv->CallVoidMethod(listener, pId);
+        jmethodID pId = jniEnv->GetMethodID(listenerClass, "onInitDone", "()V");
+        jniEnv->CallVoidMethod(mListener, pId);
+    }
 }
 
 void start(JNIEnv *env, jobject thiz) {
     LOGE("%s", "start");
-    JNIEnv *jniEnv = mJniObject->getJNIEnv();
-    jobject listener = mJniObject->getListener();
-    jclass listenerClass = jniEnv->GetObjectClass(listener);
+    if (mListener) {
+        JNIEnv *jniEnv = AndroidRuntime::getJNIEnv();
+        jclass listenerClass = jniEnv->GetObjectClass(mListener);
 
-    jmethodID pId = jniEnv->GetMethodID(listenerClass, "onStartDone", "()V");
-    jniEnv->CallVoidMethod(listener, pId);
+        jmethodID pId = jniEnv->GetMethodID(listenerClass, "onStartDone", "()V");
+        jniEnv->CallVoidMethod(mListener, pId);
+    }
 }
 
 void stop(JNIEnv *env, jobject thiz) {
     LOGE("%s", "stop");
-    JNIEnv *jniEnv = mJniObject->getJNIEnv();
-    jobject listener = mJniObject->getListener();
-    jclass listenerClass = jniEnv->GetObjectClass(listener);
+    if (mListener) {
+        JNIEnv *jniEnv = AndroidRuntime::getJNIEnv();
+        jclass listenerClass = jniEnv->GetObjectClass(mListener);
 
-    jmethodID pId = jniEnv->GetMethodID(listenerClass, "onStopDone", "()V");
-    jniEnv->CallVoidMethod(listener, pId);
+        jmethodID pId = jniEnv->GetMethodID(listenerClass, "onStopDone", "()V");
+        jniEnv->CallVoidMethod(mListener, pId);
+    }
 }
 
 
@@ -136,7 +98,7 @@ static JNINativeMethod methodsObject[] = {
 };
 
 int registerObject(JNIEnv *env) {
-    return RegisterNative::registerNativeMethods(env, "com/amani/jnisdk/jni/JNIObject",
+    return AndroidRuntime::registerNativeMethods(env, "com/amani/jnisdk/jni/JNIObject",
                                                  methodsObject, NELEM(methodsObject));
 }
 

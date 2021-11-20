@@ -1,7 +1,7 @@
 //
 // Created by djy on 2021/11/15.
 //
-#include "include/RegisterNative.h"
+#include "include/AndroidRuntime.h"
 
 jbyte setByte(JNIEnv *env, jobject thiz, jbyte nunmer) {
     char b = nunmer + 1;
@@ -51,7 +51,7 @@ JNINativeMethod methodsBasicData[] = {
 };
 
 int registerBasicData(JNIEnv *env) {
-    return RegisterNative::registerNativeMethods(env, "com/amani/jnisdk/jni/JNIBasicData",
+    return AndroidRuntime::registerNativeMethods(env, "com/amani/jnisdk/jni/JNIBasicData",
                                                  methodsBasicData, NELEM(methodsBasicData));
 }
 

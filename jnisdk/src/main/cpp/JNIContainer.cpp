@@ -1,5 +1,5 @@
 #define LOG_TAG "jniContainer"
-#include "include/RegisterNative.h"
+#include "include/AndroidRuntime.h"
 
 void setStringArray(JNIEnv *env, jobject thiz, jobjectArray arrays) {
     jsize len = env->GetArrayLength(arrays);
@@ -172,6 +172,6 @@ JNINativeMethod methodsContainer[] = {
 
 
 int registerContainer(JNIEnv *env) {
-    return RegisterNative::registerNativeMethods(env, "com/amani/jnisdk/jni/JNIContainer",
+    return AndroidRuntime::registerNativeMethods(env, "com/amani/jnisdk/jni/JNIContainer",
                                                  methodsContainer, NELEM(methodsContainer));
 }
