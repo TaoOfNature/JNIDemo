@@ -4,7 +4,7 @@
 #include <android/log.h>
 
 #define TAG "jniContainer"
-#define LOGI(...) __android_log_print(ANDROID_LOG_INFO,TAG,__VA_ARGS__)
+#define LOGI(...) __android_log_print(ANDROID_LOG_ERROR,TAG,__VA_ARGS__)
 
 void setStringArray(JNIEnv *env, jobject thiz, jobjectArray arrays) {
     jsize len = env->GetArrayLength(arrays);
@@ -41,16 +41,16 @@ void setHashMap(JNIEnv *env, jobject thiz, jobject map) {
 
     jclass iteratorClass = env->GetObjectClass(iterator);
     jmethodID hashNextMethodID = env->GetMethodID(iteratorClass, "hasNext", "()Z");
-
-    jmethodID nextID = env->GetMethodID(iteratorClass, "next", "()Ljava/util/Map$Entry;");
-    jobject next = env->CallObjectMethod(iterator, nextID);
-
-    jclass nextClass = env->GetObjectClass(next);
-    jmethodID getkeyMethodID = env->GetMethodID(nextClass, "getKey", "()Ljava/lang/String;");
-    jmethodID getValueMethodID = env->GetMethodID(nextClass, "getValue",
-                                                  "()Lcom/amani/jnisdk/struct/User;");
     while (env->CallBooleanMethod(iterator, hashNextMethodID)) {
+        jmethodID nextID = env->GetMethodID(iteratorClass, "next", "()Ljava/util/Map$Entry;");
+        jobject next = env->CallObjectMethod(iterator, nextID);
+
+        jclass nextClass = env->GetObjectClass(next);
+        jmethodID getkeyMethodID = env->GetMethodID(nextClass, "getKey", "()Ljava/lang/Object;");
         jstring jkey = (jstring) env->CallObjectMethod(next, getkeyMethodID);
+
+        jmethodID getValueMethodID = env->GetMethodID(nextClass, "getValue",
+                                                      "()Ljava/lang/Object;");
         jobject user = env->CallObjectMethod(next, getValueMethodID);
 
         jclass userClass = env->GetObjectClass(user);
@@ -77,7 +77,7 @@ void setHashSet(JNIEnv *env, jobject thiz, jobject set) {
     jclass iteratorClass = env->GetObjectClass(iterator);
     jmethodID hashNextMethodID = env->GetMethodID(iteratorClass, "hasNext", "()Z");
 
-    jmethodID nextID = env->GetMethodID(iteratorClass, "next", "()Ljava/lang/String;");
+    jmethodID nextID = env->GetMethodID(iteratorClass, "next", "()Ljava/lang/Object;");
 
     while (env->CallBooleanMethod(iterator, hashNextMethodID)) {
         jstring jnext = (jstring) env->CallObjectMethod(iterator, nextID);
@@ -92,7 +92,7 @@ void setArrayList(JNIEnv *env, jobject thiz, jobject list) {
     jclass listClass = env->GetObjectClass(list);
     jmethodID sizeMethodID = env->GetMethodID(listClass, "size", "()I");
     jint size = env->CallIntMethod(list, sizeMethodID);
-    jmethodID getMethodID = env->GetMethodID(listClass, "get", "(I)Ljava/lang/String;");
+    jmethodID getMethodID = env->GetMethodID(listClass, "get", "(I)Ljava/lang/Object;");
     for (int i = 0; i < size; ++i) {
         jstring jvalue = (jstring) env->CallObjectMethod(list, getMethodID, i);
         const char *value = env->GetStringUTFChars(jvalue, JNI_FALSE);
