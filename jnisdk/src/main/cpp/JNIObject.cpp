@@ -41,22 +41,22 @@ jobject getUser(JNIEnv *env, jobject thiz) {
 }
 
 void registerListener(JNIEnv *env, jobject thiz, jobject listener) {
-
+    LOGI("%s", "registerListener");
 }
 
 void unregisterListener(JNIEnv *env, jobject thiz) {
-
+    LOGI("%s", "unregisterListener");
 }
 
 void init(JNIEnv *env, jobject thiz, jobject context) {
-
+    LOGI("%s", "init");
 }
 
 void start(JNIEnv *env, jobject thiz) {
-
+    LOGI("%s", "start");
 }
 
 void stop(JNIEnv *env, jobject thiz) {
-
+    LOGI("%s", "stop");
 }
 
