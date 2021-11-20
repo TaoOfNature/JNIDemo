@@ -68,7 +68,7 @@ public class User implements Parcelable {
     }
 
     public static void setName(String name) {
-        Log.i(TAG, "setName: " + name);
+        Log.e(TAG, "setName: " + name);
     }
 
     @Override

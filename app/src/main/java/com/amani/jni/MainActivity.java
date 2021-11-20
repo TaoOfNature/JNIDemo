@@ -27,7 +27,6 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        Log.i(TAG, "onCreate");
         mApiRequest = IApiReuest.getApiRequest(this);
         mApiRequest.registerConnectStateListener(state -> {
             Log.e(TAG, "state: " + state);

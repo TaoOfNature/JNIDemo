@@ -7,15 +7,22 @@ import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
 import android.os.Build;
 import android.os.IBinder;
 import android.util.Log;
 
 import com.amani.jnisdk.R;
 
-public class JNIService extends Service {
+import java.util.List;
+
+public class JNIService extends Service implements SensorEventListener {
     private static final int ID = 0xF1;
     private static final String TAG = "JNIService";
+    private SensorManager sensorManager;
 
     @Override
     public IBinder onBind(Intent intent) {
@@ -37,6 +44,14 @@ public class JNIService extends Service {
             notificationManager.notify(ID, builder.build());
             Log.e(TAG, "show notification");
         }
+        SensorManager sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+        sensorManager.registerListener(this, sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE), SensorManager.SENSOR_STATUS_ACCURACY_LOW);
+        sensorManager.registerListener(this, sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER), SensorManager.SENSOR_STATUS_ACCURACY_LOW);
+
+//        List<Sensor> sensorList = sensorManager.getSensorList(Sensor.TYPE_ALL);
+//        for (Sensor sensor : sensorList) {
+//            Log.e(TAG, "onCreate: " + sensor.toString());
+//        }
     }
 
     @Override
@@ -75,5 +90,17 @@ public class JNIService extends Service {
         Log.e(TAG, "onDestroy");
         NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         notificationManager.cancel(ID);
+        SensorManager sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+        sensorManager.unregisterListener(this);
+    }
+
+    @Override
+    public void onSensorChanged(SensorEvent event) {
+//        Log.d(TAG, "onSensorChanged: " + event.values);
+    }
+
+    @Override
+    public void onAccuracyChanged(Sensor sensor, int accuracy) {
+        Log.d(TAG, "onAccuracyChanged: " + sensor.toString());
     }
 }
