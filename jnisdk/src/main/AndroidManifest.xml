@@ -2,15 +2,19 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.amani.jnisdk">
 
-    <uses-permission android:name="android.permission.START_FOREGROUND_SERVICES_FROM_BACKGROUND"/>
-    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.START_FOREGROUND_SERVICES_FROM_BACKGROUND" />
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application>
         <service
-            android:name=".JNIService"
+            android:name=".service.JNIService"
             android:enabled="true"
             android:exported="true"
-            android:process="@string/process"></service>
+            android:process="@string/process">
+            <intent-filter>
+                <action android:name="com.amani.jnisdk.service.JNIService" />
+            </intent-filter>
+        </service>
     </application>
 
 </manifest>

@@ -31,7 +31,7 @@ interface IJNIAidlInterface {
     
     void registerListener(IAidlListener listener);
     
-    void unregisterListener();
+    void unregisterListener(IAidlListener listener);
     
     void init();
     

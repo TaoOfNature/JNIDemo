@@ -6,7 +6,6 @@
 #include "include/JNIObject.h"
 
 #define TAG "Register"
-#define LOGI(...) __android_log_print(ANDROID_LOG_INFO,TAG,__VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR,TAG,__VA_ARGS__)
 
 JNINativeMethod methodsBasicData[] = {
@@ -50,7 +49,7 @@ void registerNative(JNIEnv *env, const char *name, JNINativeMethod *method, int 
 }
 
 jint JNI_OnLoad(JavaVM *vm, void *reserved) {
-    LOGI("%s", "JNI_OnLoad");
+    LOGE("%s", "JNI_OnLoad");
     JNIEnv *env = nullptr;
     vm->GetEnv(reinterpret_cast<void **>(&env), JNI_VERSION_1_6);
 

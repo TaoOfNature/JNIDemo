@@ -11,6 +11,7 @@
         android:theme="@style/Theme.JNI">
         <activity
             android:name=".MainActivity"
+            android:configChanges="colorMode|screenLayout|screenSize|orientation|uiMode|keyboard|keyboardHidden|locale"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

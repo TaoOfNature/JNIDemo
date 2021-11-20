@@ -1,9 +1,12 @@
-package com.amani.jnisdk;
+package com.amani.jnisdk.service;
 
 import android.content.Context;
+import android.os.RemoteCallbackList;
 import android.os.RemoteException;
 import android.util.Log;
 
+import com.amani.jnisdk.IAidlListener;
+import com.amani.jnisdk.IJNIAidlInterface;
 import com.amani.jnisdk.jni.JNIBasicData;
 import com.amani.jnisdk.jni.JNIContainer;
 import com.amani.jnisdk.jni.JNIObject;
@@ -26,18 +29,19 @@ public class JNIServiceBinder extends IJNIAidlInterface.Stub {
     private JNIBasicData mBasicData;
     private JNIContainer mContainer;
     private JNIObject mObject;
+    private RemoteCallbackList<IAidlListener> mListener;
 
     public JNIServiceBinder(Context context) {
-        Log.i(TAG, "JNIServiceBinder");
+        Log.e(TAG, "JNIServiceBinder create");
         mContext = context;
         mBasicData = new JNIBasicData();
         mContainer = new JNIContainer();
         mObject = new JNIObject();
+        mListener = new RemoteCallbackList<>();
     }
 
     @Override
     public void basicTypes(byte abyte, int anInt, long aLong, boolean aBoolean, float aFloat, double aDouble) throws RemoteException {
-        Log.i(TAG, "basicTypes");
         byte b = mBasicData.setByte(abyte);
         int i = mBasicData.setInt(anInt);
         long l = mBasicData.setLong(aLong);
@@ -116,11 +120,16 @@ public class JNIServiceBinder extends IJNIAidlInterface.Stub {
 
     @Override
     public void registerListener(IAidlListener listener) throws RemoteException {
+        mListener.register(listener);
         mObject.registerListener(new IJNIObjectListener() {
             @Override
             public void onInitDone() {
                 try {
-                    listener.onInitDone();
+                    int size = mListener.beginBroadcast();
+                    for (int i = 0; i < size; i++) {
+                        mListener.getBroadcastItem(i).onInitDone();
+                    }
+                    mListener.finishBroadcast();
                 } catch (RemoteException e) {
                     e.printStackTrace();
                 }
@@ -129,7 +138,11 @@ public class JNIServiceBinder extends IJNIAidlInterface.Stub {
             @Override
             public void onStartDone() {
                 try {
-                    listener.onStartDone();
+                    int size = mListener.beginBroadcast();
+                    for (int i = 0; i < size; i++) {
+                        mListener.getBroadcastItem(i).onStartDone();
+                    }
+                    mListener.finishBroadcast();
                 } catch (RemoteException e) {
                     e.printStackTrace();
                 }
@@ -138,7 +151,11 @@ public class JNIServiceBinder extends IJNIAidlInterface.Stub {
             @Override
             public void onStopDone() {
                 try {
-                    listener.onStopDone();
+                    int size = mListener.beginBroadcast();
+                    for (int i = 0; i < size; i++) {
+                        mListener.getBroadcastItem(i).onStopDone();
+                    }
+                    mListener.finishBroadcast();
                 } catch (RemoteException e) {
                     e.printStackTrace();
                 }
@@ -147,7 +164,8 @@ public class JNIServiceBinder extends IJNIAidlInterface.Stub {
     }
 
     @Override
-    public void unregisterListener() throws RemoteException {
+    public void unregisterListener(IAidlListener listener) throws RemoteException {
+        mListener.unregister(listener);
         mObject.unregisterListener();
     }
 
