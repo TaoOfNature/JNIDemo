@@ -3,7 +3,7 @@
 #include <string>
 #include <android/log.h>
 
-#define TAG "object"
+#define TAG "jniContainer"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO,TAG,__VA_ARGS__)
 
 void setStringArray(JNIEnv *env, jobject thiz, jobjectArray arrays) {
@@ -15,6 +15,7 @@ void setStringArray(JNIEnv *env, jobject thiz, jobjectArray arrays) {
         char *chars = (char *) env->GetStringUTFChars(str, JNI_FALSE);
         std::string str1 = std::string(chars) + std::string(":jni");
         pstr[i] = (char *) str1.c_str();
+        LOGI("%s", pstr[i]);
         env->DeleteLocalRef(str);
     }
 
@@ -22,10 +23,9 @@ void setStringArray(JNIEnv *env, jobject thiz, jobjectArray arrays) {
 
 void setIntArray(JNIEnv *env, jobject thiz, jintArray arrays) {
     jsize len = env->GetArrayLength(arrays);
-    int *arr[len];
+    int *arr = env->GetIntArrayElements(arrays, JNI_FALSE);
     for (int i = 0; i < len; ++i) {
-        int *pInt = env->GetIntArrayElements(arrays, JNI_FALSE);
-        arr[i] = pInt + 1;
+        LOGI("%d", arr[i]);
     }
 }
 

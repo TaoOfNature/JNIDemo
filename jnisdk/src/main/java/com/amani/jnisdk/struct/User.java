@@ -6,7 +6,7 @@ import android.util.Log;
 
 public class User implements Parcelable {
     private static final String TAG = "User";
-    private String name;
+    private String name = "djy";
     private int age;
     private String address;
     private int count;
@@ -68,7 +68,7 @@ public class User implements Parcelable {
     }
 
     public static void setName(String name) {
-        Log.i(TAG, "setName: "+name);
+        Log.i(TAG, "setName: " + name);
     }
 
     @Override

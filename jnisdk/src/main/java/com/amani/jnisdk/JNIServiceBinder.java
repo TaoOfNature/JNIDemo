@@ -13,6 +13,7 @@ import com.amani.jnisdk.struct.User;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class JNIServiceBinder extends IJNIAidlInterface.Stub {
     private static final String TAG = "JNIServiceBinder";
@@ -54,11 +55,6 @@ public class JNIServiceBinder extends IJNIAidlInterface.Stub {
     @Override
     public void setStringArray(String[] arrays) throws RemoteException {
         mContainer.setStringArray(arrays);
-        HashSet<String> hashSet = new HashSet<>();
-        hashSet.add("amani");
-        hashSet.add("beyond");
-        hashSet.add("djy");
-        mContainer.setHashSet(hashSet);
     }
 
     @Override
@@ -69,6 +65,9 @@ public class JNIServiceBinder extends IJNIAidlInterface.Stub {
     @Override
     public void setHashMap(Map<String, User> map) throws RemoteException {
         mContainer.setHashMap(map);
+        Set<String> set = new HashSet<>();
+        set.add("amani");
+        mContainer.setHashSet(set);
     }
 
     @Override
