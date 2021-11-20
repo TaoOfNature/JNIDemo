@@ -4,7 +4,7 @@
 #include <android/log.h>
 
 #define TAG "jniContainer"
-#define LOGI(...) __android_log_print(ANDROID_LOG_ERROR,TAG,__VA_ARGS__)
+#define LOGI(...) __android_log_print(ANDROID_LOG_INFO,TAG,__VA_ARGS__)
 
 void setStringArray(JNIEnv *env, jobject thiz, jobjectArray arrays) {
     jsize len = env->GetArrayLength(arrays);
@@ -41,6 +41,7 @@ void setHashMap(JNIEnv *env, jobject thiz, jobject map) {
 
     jclass iteratorClass = env->GetObjectClass(iterator);
     jmethodID hashNextMethodID = env->GetMethodID(iteratorClass, "hasNext", "()Z");
+
     while (env->CallBooleanMethod(iterator, hashNextMethodID)) {
         jmethodID nextID = env->GetMethodID(iteratorClass, "next", "()Ljava/util/Map$Entry;");
         jobject next = env->CallObjectMethod(iterator, nextID);
