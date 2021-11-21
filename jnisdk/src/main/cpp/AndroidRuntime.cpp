@@ -9,6 +9,8 @@ extern int registerObject(JNIEnv *env);
 
 extern int registerContainer(JNIEnv *env);
 
+extern int registerMedia(JNIEnv *env);
+
 jint JNI_OnLoad(JavaVM *vm, void *reserved) {
     LOGE("%s", "JNI_OnLoad");
     AndroidRuntime::setJavaVM(vm);
@@ -34,6 +36,12 @@ jint JNI_OnLoad(JavaVM *vm, void *reserved) {
         LOGE("ERROR: Container native registration failed");
         goto bail;
     }
+
+    if (registerMedia(env) < 0) {
+        LOGE("ERROR: Media native registration failed");
+        goto bail;
+    }
+
     result = JNI_VERSION_1_6;
 
     bail:
