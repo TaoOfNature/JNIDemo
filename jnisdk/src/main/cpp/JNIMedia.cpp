@@ -18,9 +18,14 @@ void setAssetManager(JNIEnv *env, jobject thiz, jobject manager) {
 //    AAssetDir_close(openDir);
 }
 
+void setBitmap(JNIEnv *env, jobject thiz, jobject bitmap) {
+
+}
+
 
 JNINativeMethod methodsMedia[] = {
         {"setAssetManager", "(Landroid/content/res/AssetManager;)V", (void *) setAssetManager},
+        {"setBitmap", "(Landroid/graphics/Bitmap;)V", (void *) setBitmap},
 
 };
 
