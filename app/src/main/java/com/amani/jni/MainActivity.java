@@ -33,75 +33,10 @@ public class MainActivity extends AppCompatActivity {
         });
         mApiRequest.connect();
         findViewById(R.id.tv).setOnClickListener(v -> {
-            mApiRequest.basicTypes((byte) 1, 1, 2, true, 0.1f, 0.5);
-
-            List<String> arrayList = mApiRequest.getArrayList();
-            for (String str : arrayList) {
-                Log.e(TAG, "arrayList: " + str);
-            }
-
-            mApiRequest.setIntArray(new int[]{1, 2, 3});
-
-            mApiRequest.setStringArray(new String[]{"a", "b", "c"});
-
-            Map<String, User> map = new HashMap<>();
-            User user = new User(31, "sy", 1);
-            map.put("user", user);
-            map.put("user1", user);
-            map.put("user2", user);
-            map.put("user3", user);
-            mApiRequest.setHashMap(map);
-
-            List<String> list = new ArrayList<>();
-            list.add("beyond");
-            mApiRequest.setArrayList(list);
-
-            mApiRequest.setUser(user);
-
-            Map<String, String> hashMap = mApiRequest.getHashMap();
-            Set<Map.Entry<String, String>> entries = hashMap.entrySet();
-            for (Map.Entry<String, String> mape : entries) {
-                Log.e(TAG, "hashMap: " + mape.getKey() + ":" + mape.getValue());
-            }
-
-            String[] stringArray = mApiRequest.getStringArray();
-            for (String str : stringArray) {
-                Log.e(TAG, "stringArray: " + str);
-            }
-
-            int[] intArray = mApiRequest.getIntArray();
-            for (int str : intArray) {
-                Log.e(TAG, "intArray: " + str);
-            }
-
-            user = mApiRequest.getUser();
-            Log.e(TAG, "user: " + user.getName() + "," + user.getAddress());
-
-            String str = mApiRequest.setString("djy");
-            Log.e(TAG, str);
-
-            mApiRequest.registerListener(new IApiReuest.ApiRequestListener() {
-                @Override
-                public void onInitDone() {
-                    Log.e(TAG, "onInitDone");
-                }
-
-                @Override
-                public void onStartDone() {
-                    Log.e(TAG, "onStartDone");
-                }
-
-                @Override
-                public void onStopDone() {
-                    Log.e(TAG, "onStopDone");
-                }
-            });
-            mApiRequest.init();
-            mApiRequest.start();
-            mApiRequest.stop();
-            mApiRequest.unregisterListener();
+            extracted();
         });
     }
+
 
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
@@ -114,4 +49,75 @@ public class MainActivity extends AppCompatActivity {
         super.onDestroy();
         mApiRequest.destory();
     }
+
+    private void extracted() {
+        mApiRequest.basicTypes((byte) 1, 1, 2, true, 0.1f, 0.5);
+
+//        List<String> arrayList = mApiRequest.getArrayList();
+//        for (String str : arrayList) {
+//            Log.e(TAG, "arrayList: " + str);
+//        }
+//
+//        mApiRequest.setIntArray(new int[]{1, 2, 3});
+//
+//        mApiRequest.setStringArray(new String[]{"a", "b", "c"});
+//
+//        Map<String, User> map = new HashMap<>();
+//        User user = new User(31, "sy", 1);
+//        map.put("user", user);
+//        map.put("user1", user);
+//        map.put("user2", user);
+//        map.put("user3", user);
+//        mApiRequest.setHashMap(map);
+//
+//        List<String> list = new ArrayList<>();
+//        list.add("beyond");
+//        mApiRequest.setArrayList(list);
+//
+//        mApiRequest.setUser(user);
+//
+//        Map<String, String> hashMap = mApiRequest.getHashMap();
+//        Set<Map.Entry<String, String>> entries = hashMap.entrySet();
+//        for (Map.Entry<String, String> mape : entries) {
+//            Log.e(TAG, "hashMap: " + mape.getKey() + ":" + mape.getValue());
+//        }
+//
+//        String[] stringArray = mApiRequest.getStringArray();
+//        for (String str : stringArray) {
+//            Log.e(TAG, "stringArray: " + str);
+//        }
+//
+//        int[] intArray = mApiRequest.getIntArray();
+//        for (int str : intArray) {
+//            Log.e(TAG, "intArray: " + str);
+//        }
+//
+//        user = mApiRequest.getUser();
+//        Log.e(TAG, "user: " + user.getName() + "," + user.getAddress());
+//
+//        String str = mApiRequest.setString("djy");
+//        Log.e(TAG, str);
+//
+//        mApiRequest.registerListener(new IApiReuest.ApiRequestListener() {
+//            @Override
+//            public void onInitDone() {
+//                Log.e(TAG, "onInitDone");
+//            }
+//
+//            @Override
+//            public void onStartDone() {
+//                Log.e(TAG, "onStartDone");
+//            }
+//
+//            @Override
+//            public void onStopDone() {
+//                Log.e(TAG, "onStopDone");
+//            }
+//        });
+//        mApiRequest.init();
+//        mApiRequest.start();
+//        mApiRequest.stop();
+//        mApiRequest.unregisterListener();
+    }
+
 }

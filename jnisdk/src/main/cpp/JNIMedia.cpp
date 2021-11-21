@@ -8,15 +8,19 @@
 
 void setAssetManager(JNIEnv *env, jobject thiz, jobject manager) {
     AAssetManager *assetManager = AAssetManager_fromJava(env, manager);
-    AAssetDir *openDir = AAssetManager_openDir(assetManager, "media");
-    const char *string = AAssetDir_getNextFileName(openDir);
-    LOGE("%s", string);
-    AAssetDir_close(openDir);
+    AAsset *asset = AAssetManager_open(assetManager, "media/config.ini", AASSET_MODE_RANDOM);
+    char *buf = (char *) AAsset_getBuffer(asset);
+    LOGE("%s", buf);
+    AAsset_close(asset);
+//    AAssetDir *openDir = AAssetManager_openDir(assetManager, "media");
+//    const char *string = AAssetDir_getNextFileName(openDir);
+//    LOGE("%s", string);
+//    AAssetDir_close(openDir);
 }
 
 
 JNINativeMethod methodsMedia[] = {
-        {"setAssetManager", "(Landroid/content/res/AssetManager)V", (void *) setAssetManager},
+        {"setAssetManager", "(Landroid/content/res/AssetManager;)V", (void *) setAssetManager},
 
 };
 

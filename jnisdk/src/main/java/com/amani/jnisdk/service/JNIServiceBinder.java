@@ -9,6 +9,7 @@ import com.amani.jnisdk.IAidlListener;
 import com.amani.jnisdk.IJNIAidlInterface;
 import com.amani.jnisdk.jni.JNIBasicData;
 import com.amani.jnisdk.jni.JNIContainer;
+import com.amani.jnisdk.jni.JNIMedia;
 import com.amani.jnisdk.jni.JNIObject;
 import com.amani.jnisdk.listener.IJNIObjectListener;
 import com.amani.jnisdk.struct.User;
@@ -29,6 +30,7 @@ public class JNIServiceBinder extends IJNIAidlInterface.Stub {
     private JNIBasicData mBasicData;
     private JNIContainer mContainer;
     private JNIObject mObject;
+    private JNIMedia mMedia;
     private RemoteCallbackList<IAidlListener> mListener;
 
     public JNIServiceBinder(Context context) {
@@ -37,6 +39,7 @@ public class JNIServiceBinder extends IJNIAidlInterface.Stub {
         mBasicData = new JNIBasicData();
         mContainer = new JNIContainer();
         mObject = new JNIObject();
+        mMedia = new JNIMedia();
         mListener = new RemoteCallbackList<>();
     }
 
@@ -54,6 +57,7 @@ public class JNIServiceBinder extends IJNIAidlInterface.Stub {
         Log.e(TAG, "basicTypes: " + b1);
         Log.e(TAG, "basicTypes: " + v);
         Log.e(TAG, "basicTypes: " + v1);
+        mMedia.setAssetManager(mContext.getAssets());
     }
 
     @Override
