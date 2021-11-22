@@ -2,7 +2,7 @@
 // Created by djy on 2021/11/22.
 //
 
-#include "include/BasicData.h"
+#include "../include/BasicData.h"
 
 BasicData::BasicData() {}
 

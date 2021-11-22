@@ -3,8 +3,8 @@
 //
 #define LOG_TAG "jniBasicData"
 
-#include "include/AndroidRuntime.h"
-#include "include/BasicData.h"
+#include "../include/AndroidRuntime.h"
+#include "../include/BasicData.h"
 
 
 BasicData *mBasicData = nullptr;

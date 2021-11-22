@@ -1,5 +1,5 @@
 #define LOG_TAG "jniContainer"
-#include "include/AndroidRuntime.h"
+#include "../include/AndroidRuntime.h"
 
 void setStringArray(JNIEnv *env, jobject thiz, jobjectArray arrays) {
     jsize len = env->GetArrayLength(arrays);

@@ -22,12 +22,13 @@ add_library( # Sets the name of the library.
              SHARED
 
              # Provides a relative path to your source file(s).
-        AndroidRuntime.cpp
-        JNIBasicData.cpp
-        JNIContainer.cpp
-        JNIObject.cpp
-        JNIMedia.cpp
-        BasicData.cpp)
+        cpp/AndroidRuntime.cpp
+        jni/JNIBasicData.cpp
+        jni/JNIContainer.cpp
+        jni/JNIObject.cpp
+        jni/JNIMedia.cpp
+        cpp/BasicData.cpp
+        cpp/Objects.cpp)
 
 # Searches for a specified prebuilt library and stores the path as a
 # variable. Because CMake includes system libraries in the search path by

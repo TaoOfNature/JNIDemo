@@ -1,38 +1,52 @@
 #define LOG_TAG "JNIObject"
 
-#include "include/AndroidRuntime.h"
+#include "../include/AndroidRuntime.h"
+#include "../include/Objects.h"
+
+Objects *mObject = nullptr;
+using namespace std;
 
 jstring setString(JNIEnv *env, jobject thiz, jstring message) {
-    const char *string = env->GetStringUTFChars(message, JNI_FALSE);
-    std::string const &cc = std::string(string) + std::string(":jni");
-    char const *c = cc.c_str();
+    const char *msg = env->GetStringUTFChars(message, JNI_FALSE);
+    string cMessage = mObject->setString(string(msg));
+    char const *c = cMessage.c_str();
     return env->NewStringUTF(c);
 }
 
 void setUser(JNIEnv *env, jobject thiz, jobject user) {
+
     jclass userClass = env->GetObjectClass(user);
     jfieldID nameFieldID = env->GetFieldID(userClass, "name", "Ljava/lang/String;");
     jstring name = (jstring) env->GetObjectField(user, nameFieldID);
     jfieldID ageFieldID = env->GetFieldID(userClass, "age", "I");
-    jint age = env->GetIntField(user, ageFieldID);
+    int age = env->GetIntField(user, ageFieldID);
     jmethodID getAddressMethodID = env->GetMethodID(userClass, "getAddress",
                                                     "()Ljava/lang/String;");
+    jmethodID getCountMethodID = env->GetMethodID(userClass, "getCount", "()I");
+    int count = env->CallIntMethod(user, getCountMethodID);
     jstring address = (jstring) env->CallObjectMethod(user, getAddressMethodID);
     const char *cname = env->GetStringUTFChars(name, JNI_FALSE);
     const char *caddress = env->GetStringUTFChars(address, JNI_FALSE);
-    int a = (int) age;
-    LOGE("%s,%s,%d", cname, caddress, a);
+
+    User cUser;
+    cUser.name = string(cname);
+    cUser.address = string(caddress);
+    cUser.age = age;
+    cUser.count = count;
+    mObject->setUser(cUser);
 }
 
 jobject getUser(JNIEnv *env, jobject thiz) {
+    const User cUser = mObject->getUser();
+
     jclass userClass = env->FindClass("com/amani/jnisdk/struct/User");
     jmethodID constructionID = env->GetMethodID(userClass, "<init>", "(ILjava/lang/String;I)V");
-    jobject user = env->NewObject(userClass, constructionID, 31, env->NewStringUTF("shenyang"),
-                                  10086);
+    jobject user = env->NewObject(userClass, constructionID, cUser.age,
+                                  env->NewStringUTF(cUser.address.c_str()),
+                                  cUser.count);
 
     jmethodID nameMethodId = env->GetStaticMethodID(userClass, "setName", "(Ljava/lang/String;)V");
-    env->CallStaticVoidMethod(userClass, nameMethodId, env->NewStringUTF("djy"));
-
+    env->CallStaticVoidMethod(userClass, nameMethodId, env->NewStringUTF(cUser.name.c_str()));
     return user;
 }
 
@@ -98,11 +112,12 @@ static JNINativeMethod methodsObject[] = {
 };
 
 int registerObject(JNIEnv *env) {
+    mObject = new Objects();
     return AndroidRuntime::registerNativeMethods(env, "com/amani/jnisdk/jni/JNIObject",
                                                  methodsObject, NELEM(methodsObject));
 }
 
-void unregisterObject(){
-
+void unregisterObject() {
+    delete mObject;
 }
 

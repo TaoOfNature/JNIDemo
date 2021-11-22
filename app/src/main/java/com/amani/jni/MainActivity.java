@@ -51,7 +51,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void extracted() {
-        mApiRequest.basicTypes((byte) 1, 1, 2, true, 0.1f, 0.5);
+//        mApiRequest.basicTypes((byte) 1, 1, 2, true, 0.1f, 0.5);
 
 //        List<String> arrayList = mApiRequest.getArrayList();
 //        for (String str : arrayList) {
@@ -63,7 +63,7 @@ public class MainActivity extends AppCompatActivity {
 //        mApiRequest.setStringArray(new String[]{"a", "b", "c"});
 //
 //        Map<String, User> map = new HashMap<>();
-//        User user = new User(31, "sy", 1);
+        User user = new User(31, "sy", 1);
 //        map.put("user", user);
 //        map.put("user1", user);
 //        map.put("user2", user);
@@ -74,7 +74,7 @@ public class MainActivity extends AppCompatActivity {
 //        list.add("beyond");
 //        mApiRequest.setArrayList(list);
 //
-//        mApiRequest.setUser(user);
+        mApiRequest.setUser(user);
 //
 //        Map<String, String> hashMap = mApiRequest.getHashMap();
 //        Set<Map.Entry<String, String>> entries = hashMap.entrySet();
@@ -92,11 +92,11 @@ public class MainActivity extends AppCompatActivity {
 //            Log.e(TAG, "intArray: " + str);
 //        }
 //
-//        user = mApiRequest.getUser();
-//        Log.e(TAG, "user: " + user.getName() + "," + user.getAddress());
+        user = mApiRequest.getUser();
+        Log.e(TAG, "user: " + user.getName() + "," + user.getAddress());
 //
-//        String str = mApiRequest.setString("djy");
-//        Log.e(TAG, str);
+        String str = mApiRequest.setString("djy");
+        Log.e(TAG, str);
 //
 //        mApiRequest.registerListener(new IApiReuest.ApiRequestListener() {
 //            @Override

@@ -3,7 +3,7 @@
 //
 #define LOG_TAG "JNIMedia"
 
-#include "include/AndroidRuntime.h"
+#include "../include/AndroidRuntime.h"
 #include <android/asset_manager_jni.h>
 
 void setAssetManager(JNIEnv *env, jobject thiz, jobject manager) {

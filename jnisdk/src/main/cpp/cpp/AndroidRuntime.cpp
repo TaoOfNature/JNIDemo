@@ -1,7 +1,7 @@
 
 #define LOG_TAG "Register"
 
-#include "include/AndroidRuntime.h"
+#include "../include/AndroidRuntime.h"
 
 extern int registerBasicData(JNIEnv *env);
 
