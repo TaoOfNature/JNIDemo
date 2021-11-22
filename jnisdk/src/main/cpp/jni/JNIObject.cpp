@@ -45,7 +45,6 @@ void JniObject::onStartDone() {
 }
 
 void JniObject::onStopDone() {
-    m_spObject->stop();
     if (mListener) {
         JNIEnv *jniEnv = AndroidRuntime::getJNIEnv();
         jclass listenerClass = jniEnv->GetObjectClass(mListener);
@@ -121,7 +120,7 @@ void start(JNIEnv *env, jobject thiz) {
 }
 
 void stop(JNIEnv *env, jobject thiz) {
-//    m_spObject->stop();
+    m_spObject->stop();
 }
 
 
