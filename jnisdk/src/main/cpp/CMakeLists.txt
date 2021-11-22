@@ -28,7 +28,8 @@ add_library( # Sets the name of the library.
         jni/JNIObject.cpp
         jni/JNIMedia.cpp
         cpp/BasicData.cpp
-        cpp/Objects.cpp)
+        cpp/Objects.cpp
+        cpp/Container.cpp)
 
 # Searches for a specified prebuilt library and stores the path as a
 # variable. Because CMake includes system libraries in the search path by
