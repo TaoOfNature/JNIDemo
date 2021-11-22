@@ -3,12 +3,61 @@
 #include "../include/AndroidRuntime.h"
 #include "../include/Objects.h"
 
-Objects *mObject = nullptr;
+Objects *m_spObject = nullptr;
 using namespace std;
+
+class JniObject : public IObjectListener {
+public:
+    void setListener(jobject listener);
+
+    void onInitDone() override;
+
+    void onStartDone() override;
+
+    void onStopDone() override;
+
+private:
+    jobject mListener;
+};
+
+void JniObject::setListener(jobject listener) {
+    mListener = listener;
+}
+
+void JniObject::onInitDone() {
+    if (mListener) {
+        JNIEnv *jniEnv = AndroidRuntime::getJNIEnv();
+        jclass listenerClass = jniEnv->GetObjectClass(mListener);
+
+        jmethodID pId = jniEnv->GetMethodID(listenerClass, "onInitDone", "()V");
+        jniEnv->CallVoidMethod(mListener, pId);
+    }
+}
+
+void JniObject::onStartDone() {
+    if (mListener) {
+        JNIEnv *jniEnv = AndroidRuntime::getJNIEnv();
+        jclass listenerClass = jniEnv->GetObjectClass(mListener);
+
+        jmethodID pId = jniEnv->GetMethodID(listenerClass, "onStartDone", "()V");
+        jniEnv->CallVoidMethod(mListener, pId);
+    }
+}
+
+void JniObject::onStopDone() {
+    m_spObject->stop();
+    if (mListener) {
+        JNIEnv *jniEnv = AndroidRuntime::getJNIEnv();
+        jclass listenerClass = jniEnv->GetObjectClass(mListener);
+
+        jmethodID pId = jniEnv->GetMethodID(listenerClass, "onStopDone", "()V");
+        jniEnv->CallVoidMethod(mListener, pId);
+    }
+}
 
 jstring setString(JNIEnv *env, jobject thiz, jstring message) {
     const char *msg = env->GetStringUTFChars(message, JNI_FALSE);
-    string cMessage = mObject->setString(string(msg));
+    string cMessage = m_spObject->setString(string(msg));
     char const *c = cMessage.c_str();
     return env->NewStringUTF(c);
 }
@@ -33,11 +82,11 @@ void setUser(JNIEnv *env, jobject thiz, jobject user) {
     cUser.address = string(caddress);
     cUser.age = age;
     cUser.count = count;
-    mObject->setUser(cUser);
+    m_spObject->setUser(cUser);
 }
 
 jobject getUser(JNIEnv *env, jobject thiz) {
-    const User cUser = mObject->getUser();
+    const User cUser = m_spObject->getUser();
 
     jclass userClass = env->FindClass("com/amani/jnisdk/struct/User");
     jmethodID constructionID = env->GetMethodID(userClass, "<init>", "(ILjava/lang/String;I)V");
@@ -50,53 +99,29 @@ jobject getUser(JNIEnv *env, jobject thiz) {
     return user;
 }
 
-jobject mListener = nullptr;
-
 void registerListener(JNIEnv *env, jobject thiz, jobject listener) {
     LOGE("%s", "registerListener");
-    if (mListener) {
-        mListener = env->NewGlobalRef(listener);
-    }
+    JniObject *iListener = new JniObject();
+    iListener->setListener(env->NewGlobalRef(listener));
+    m_spObject->setListener(iListener);
 }
 
 void unregisterListener(JNIEnv *env, jobject thiz) {
     LOGE("%s", "unregisterListener");
-    if (mListener != nullptr) {
-        AndroidRuntime::getJNIEnv()->DeleteGlobalRef(mListener);
-    }
+    m_spObject->setListener(nullptr);
 }
 
 void init(JNIEnv *env, jobject thiz, jobject context) {
-    LOGE("%s", "init");
-    if (mListener != nullptr) {
-        JNIEnv *jniEnv = AndroidRuntime::getJNIEnv();
-        jclass listenerClass = jniEnv->GetObjectClass(mListener);
-
-        jmethodID pId = jniEnv->GetMethodID(listenerClass, "onInitDone", "()V");
-        jniEnv->CallVoidMethod(mListener, pId);
-    }
+    m_spObject->init();
 }
 
 void start(JNIEnv *env, jobject thiz) {
-    LOGE("%s", "start");
-    if (mListener) {
-        JNIEnv *jniEnv = AndroidRuntime::getJNIEnv();
-        jclass listenerClass = jniEnv->GetObjectClass(mListener);
+    m_spObject->start();
 
-        jmethodID pId = jniEnv->GetMethodID(listenerClass, "onStartDone", "()V");
-        jniEnv->CallVoidMethod(mListener, pId);
-    }
 }
 
 void stop(JNIEnv *env, jobject thiz) {
-    LOGE("%s", "stop");
-    if (mListener) {
-        JNIEnv *jniEnv = AndroidRuntime::getJNIEnv();
-        jclass listenerClass = jniEnv->GetObjectClass(mListener);
-
-        jmethodID pId = jniEnv->GetMethodID(listenerClass, "onStopDone", "()V");
-        jniEnv->CallVoidMethod(mListener, pId);
-    }
+//    m_spObject->stop();
 }
 
 
@@ -112,12 +137,13 @@ static JNINativeMethod methodsObject[] = {
 };
 
 int registerObject(JNIEnv *env) {
-    mObject = new Objects();
+    m_spObject = new Objects();
     return AndroidRuntime::registerNativeMethods(env, "com/amani/jnisdk/jni/JNIObject",
                                                  methodsObject, NELEM(methodsObject));
 }
 
 void unregisterObject() {
-    delete mObject;
+    delete m_spObject;
 }
+
 

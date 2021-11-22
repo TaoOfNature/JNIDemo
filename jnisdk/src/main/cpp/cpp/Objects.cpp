@@ -4,9 +4,21 @@
 
 #include "../include/Objects.h"
 
-Objects::Objects() {}
+Objects::Objects() {
+}
 
-Objects::~Objects() {}
+Objects::~Objects() {
+    if (m_spListener) {
+        delete m_spListener;
+    }
+}
+
+void Objects::setListener(IObjectListener *listener) {
+    if (listener == nullptr) {
+        delete m_spListener;
+    }
+    m_spListener = listener;
+}
 
 void Objects::setUser(User &user) {
     LOGE("setUser");
@@ -22,4 +34,25 @@ User Objects::getUser() {
 string Objects::setString(string msg) {
     LOGE("setString");
     return msg + ":jni";
+}
+
+void Objects::init() {
+    LOGE("init");
+    if (m_spListener) {
+        m_spListener->onInitDone();
+    }
+}
+
+void Objects::start() {
+    LOGE("start");
+    if (m_spListener) {
+        m_spListener->onStartDone();
+    }
+}
+
+void Objects::stop() {
+    LOGE("stop");
+    if (m_spListener) {
+        m_spListener->onStopDone();
+    }
 }
