@@ -102,3 +102,7 @@ int registerObject(JNIEnv *env) {
                                                  methodsObject, NELEM(methodsObject));
 }
 
+void unregisterObject(){
+
+}
+

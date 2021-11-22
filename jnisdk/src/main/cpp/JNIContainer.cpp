@@ -175,3 +175,7 @@ int registerContainer(JNIEnv *env) {
     return AndroidRuntime::registerNativeMethods(env, "com/amani/jnisdk/jni/JNIContainer",
                                                  methodsContainer, NELEM(methodsContainer));
 }
+
+void unregisterContainer(){
+
+}

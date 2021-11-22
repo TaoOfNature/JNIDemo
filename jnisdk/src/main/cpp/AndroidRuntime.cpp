@@ -12,7 +12,7 @@ extern int registerContainer(JNIEnv *env);
 extern int registerMedia(JNIEnv *env);
 
 jint JNI_OnLoad(JavaVM *vm, void *reserved) {
-    LOGE("%s", "JNI_OnLoad");
+    LOGE("JNI_OnLoad");
     AndroidRuntime::setJavaVM(vm);
     JNIEnv *env = nullptr;
     jint result = JNI_ERR;
@@ -48,13 +48,30 @@ jint JNI_OnLoad(JavaVM *vm, void *reserved) {
     return result;
 }
 
+extern void unregisterBasicData();
+
+extern void unregisterObject();
+
+extern void unregisterContainer();
+
+extern void unregisterMedia();
+
+void JNI_OnUnload(JavaVM *vm, void *reserved) {
+    LOGE("JNI_OnUnload");
+    unregisterBasicData();
+    unregisterObject();
+    unregisterContainer();
+    unregisterMedia();
+}
+
 int AndroidRuntime::registerNativeMethods(JNIEnv *env, const char *name, JNINativeMethod *method,
                                           int size) {
     jclass clazz = env->FindClass(name);
     return env->RegisterNatives(clazz, method, size);
 }
 
-JavaVM* AndroidRuntime::mJavaVM = nullptr;
+JavaVM *AndroidRuntime::mJavaVM = nullptr;
+
 void AndroidRuntime::setJavaVM(JavaVM *javaVM) {
     mJavaVM = javaVM;
 }

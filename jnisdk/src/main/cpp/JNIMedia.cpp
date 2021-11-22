@@ -33,3 +33,7 @@ int registerMedia(JNIEnv *env) {
     return AndroidRuntime::registerNativeMethods(env, "com/amani/jnisdk/jni/JNIMedia",
                                                  methodsMedia, NELEM(methodsMedia));
 }
+
+void unregisterMedia(){
+
+}
