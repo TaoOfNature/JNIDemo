@@ -11,6 +11,7 @@ import java.io.InputStream;
 
 public class FileUtil {
     private static final String TAG = "FileUtil";
+    public static final String CONFIG_PATH = "media";
 
     public boolean isConfigFileExists(Context context, String filePath) {
         File file = new File(getConfigPath(context) + File.separator + filePath);

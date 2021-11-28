@@ -3,6 +3,7 @@ package com.amani.jni;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.Manifest;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.os.RemoteException;
@@ -11,7 +12,10 @@ import android.util.Log;
 import com.amani.jnisdk.IAidlListener;
 import com.amani.jnisdk.api.IApiReuest;
 import com.amani.jnisdk.struct.User;
+import com.amani.jnisdk.util.FileUtil;
+import com.amani.jnisdk.util.permission.PermissionUtil;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -118,6 +122,21 @@ public class MainActivity extends AppCompatActivity {
         mApiRequest.start();
         mApiRequest.stop();
         mApiRequest.unregisterListener();
+
+        PermissionUtil util = new PermissionUtil(this, (permission, enable) -> {
+            if (enable && Manifest.permission.WRITE_EXTERNAL_STORAGE.equals(permission)) {
+                FileUtil fileUtil = new FileUtil();
+                if (!fileUtil.isConfigFileExists(this, FileUtil.CONFIG_PATH)) {
+                    try {
+                        fileUtil.copyAssetsFile(this, FileUtil.CONFIG_PATH);
+                    } catch (IOException e) {
+                        fileUtil.deleteConfigFile(this, FileUtil.CONFIG_PATH);
+                    }
+                }
+            }
+        });
+        util.requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                Manifest.permission.ACCESS_COARSE_LOCATION});
     }
 
 }
