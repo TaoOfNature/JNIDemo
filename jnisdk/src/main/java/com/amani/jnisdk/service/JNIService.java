@@ -17,12 +17,9 @@ import android.util.Log;
 
 import com.amani.jnisdk.R;
 
-import java.util.List;
-
 public class JNIService extends Service implements SensorEventListener {
     private static final int ID = 0xF1;
     private static final String TAG = "JNIService";
-    private SensorManager sensorManager;
 
     @Override
     public IBinder onBind(Intent intent) {
